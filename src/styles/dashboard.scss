@@ -176,32 +176,34 @@ form {
     }
 
     .sideBar {
-        height: auto;
+        height: max-content;
         width: 100%;
-        padding-top: 20px;
+        padding: 10px;
         background-color: #111827;
-        padding-bottom: 20px;
+        // padding-bottom: 20px;
         display: flex;
         flex-direction: row;
-        overflow-x: auto;
-        align-items: center;
-        gap: 15px;
-        white-space: nowrap;
-        scrollbar-width: none;
+        position: fixed;
+            top: 90%;
+            bottom: 0;
+            padding-bottom: 0;
+            z-index: 10;
+                justify-content: space-around;
 
         &::-webkit-scrollbar {
             display: none;
         }
 
         @media (min-width: 768px) {
+          padding-bottom: 20px;
+        display: flex;
+        flex-direction: column;
             height: 800%;
-            width: 18%;
+            width: auto;
             position: sticky;
             top: 80px;
             bottom: 0;
             padding-bottom: 0;
-            display: block;
-            overflow-x: visible;
         }
 
         .user {
@@ -230,14 +232,14 @@ form {
         }
 
         .user-details {
-            width: max-content;
+            width: auto;
             margin: 0;
             display: flex;
             flex-direction: row;
             align-items: center;
             gap: 8px;
             padding: 7px 15px;
-            border-radius: 20px;
+            // border-radius: 20px;
             cursor: pointer;
             transition: all 0.3s ease;
 
@@ -258,19 +260,35 @@ form {
                 color: #fbbf24;
                 transform: translateX(4px);
                 background-color: rgba(96, 105, 124, 0.2);
-                border-radius: 20px;
+                    border-radius: 0 20px 20px 0;
             }
 
             &.active {
                 background-color: #60697c33;
-                border-bottom: 3px solid #fbbf24;
                 transform: translateX(0);
-
                 @media (min-width: 768px) {
+                    width: max-content;
                     border-bottom: none;
                     border-left: 3px solid #fbbf24;
                     border-radius: 0 20px 20px 0;
                 }
+            }
+
+            :nth-child(2){
+                display:none;
+                @media (min-width: 768px) {
+                                  display:block;
+
+                }
+            }
+        }
+        .user{
+
+            &:hover {
+                color: white;
+                transform: none;
+                background-color: #111827;
+                    border-radius: 0 ;
             }
         }
     }
@@ -373,7 +391,18 @@ form {
 
             @media (min-width: 768px) {
                 width: 80%;
+                display: grid;
+                grid-template-columns: repeat(2,1fr);
                 flex-direction: row;
+                justify-content: space-between;
+                gap: 20px;
+            }
+
+                        @media (min-width: 1000px) {
+                width: 90%;
+                display: flex;
+                flex-direction: row;
+                // just
                 justify-content: space-between;
                 gap: 0;
             }
@@ -395,7 +424,12 @@ form {
 
                 @media (min-width: 768px) {
                     padding: 30px;
-                    width: auto;
+                    // width: 45%;
+                }
+
+                @media (min-width: 1000px) {
+                    padding: 30px;
+                    width: 23%;
                 }
 
                 div {
@@ -440,7 +474,11 @@ form {
                 justify-content: space-between;
 
                 @media (min-width: 768px) {
-                    width: 17%;
+                    width:40%;
+                }
+
+                 @media (min-width: 1000px) {
+                    width:20%;
                 }
 
                 .my {

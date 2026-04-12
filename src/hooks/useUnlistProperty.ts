@@ -36,16 +36,16 @@ export const useUnListProperty = () => {
             const loading = toast.loading("Unlisting Property...");
 
             try {
-                await contract.UnlistedProperty.staticCall(
+                await contract.UnlistProperty.staticCall(
                     _id
                 );
-                const estimatedGas = await contract.UnlistedProperty.estimateGas(
+                const estimatedGas = await contract.UnlistProperty.estimateGas(
                     _id
                 );
 
                 const estimatedGasPlusBuffer = (120n * estimatedGas) / 100n;
 
-                const tx = await contract.UnlistedProperty(
+                const tx = await contract.UnlistProperty(
                     _id,
                     {
                         gasLimit: estimatedGasPlusBuffer,

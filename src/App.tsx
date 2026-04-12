@@ -9,7 +9,7 @@ import UserProperties from './pages/UserProperties';
 import Overview from './pages/Overview';
 import Settings from './pages/Settings';
 import PropertyDetails from './pages/PropertyDetails';
-// import Dashboard from './pages/dashboard';
+import Dashboard from './pages/Dashboard';
 import UserTransaction from './pages/UserTransaction';
 import AddNewProperty from './pages/AddNewProperty';
 
@@ -32,6 +32,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Layout />}>
               <Route path="/" element={<Landing />} />
+                            <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/dashboard/overview" element={<Overview />} />
               <Route path="/market-place" element={<MarketPlace />} />
               <Route path="/market-place/:id" element={<PropertyDetails />} />
