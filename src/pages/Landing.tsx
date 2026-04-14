@@ -63,7 +63,6 @@ const Landing = () => {
                 </div>
             </section>
 
-            {/* featured listings */}
             <section className="featured">
                 <h2>Featured listings</h2>
                 <div className="f-intro">
